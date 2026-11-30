@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import type { Team } from "../Types/team";
+import { DEFAULT_LOGO, getTeamLogoUrl } from "../Types/teamLogo";
 import "./AllTeams.css";
 
 export default function AllTeams() {
@@ -86,8 +87,17 @@ export default function AllTeams() {
               Supprimer
             </button>
             <Link to={`/teamInfo/${team.id}`} className="all-teams__link">
-              <span className="all-teams__rank">{index + 1}</span>
-              <strong>{team.name}</strong> ({team.short_name}) —{" "}
+              <span className="all-teams__rank">#{index + 1}</span>
+              <img
+                src={getTeamLogoUrl(team.short_name, team.name)}
+                alt={`Logo ${team.name}`}
+                className="all-teams__logo"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = DEFAULT_LOGO;
+                }}
+              />
+              <strong>{team.name}</strong> ({team.short_name})
               <span>{team.total_goals} buts</span>
             </Link>
           </li>

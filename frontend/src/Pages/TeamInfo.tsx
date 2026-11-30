@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { Scorer } from "../Types/scorer";
 import type { TeamScorersResponse } from "../Types/teamScorersResponse";
+import { DEFAULT_LOGO, getTeamLogoUrl } from "../Types/teamLogo";
 import "./TeamInfo.css";
 
 export default function TeamInfo() {
@@ -60,7 +61,18 @@ export default function TeamInfo() {
       </Link>
 
       <h1 className="team-info__title">
-        {data.team.name} ({data.team.short_name})
+        <img
+          src={getTeamLogoUrl(data.team.short_name, data.team.name)}
+          alt={`Logo ${data.team.name}`}
+          className="team-info__logo"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = DEFAULT_LOGO;
+          }}
+        />
+        <span>
+          {data.team.name} ({data.team.short_name})
+        </span>
       </h1>
 
       <h2 className="team-info__subtitle">Buteurs</h2>

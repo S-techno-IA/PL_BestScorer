@@ -6,7 +6,7 @@ export default function Header() {
     <header className="site-header">
       <Link to="/allTeams" className="site-header__brand">
         <img
-          src="/Premier-League-logo.png"
+          src="/public/logos/Premier-League-logo.png"
           alt="Logo Premier League"
           className="site-header__logo"
         />
