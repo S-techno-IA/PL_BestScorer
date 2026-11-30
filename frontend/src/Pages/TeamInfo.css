@@ -1,0 +1,91 @@
+.team-info {
+  max-width: 860px;
+  margin: 2.25rem auto;
+  padding: 0 1.25rem;
+}
+
+.team-info__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #e2e8f0;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.18s ease;
+}
+
+.team-info__back:hover {
+  background: rgba(139, 92, 246, 0.3);
+  color: #00ff85;
+  border-color: rgba(0, 255, 133, 0.45);
+}
+
+.team-info__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  padding: 1.1rem 1.3rem;
+  border-radius: 14px;
+  background: linear-gradient(
+    120deg,
+    rgba(61, 25, 91, 0.75),
+    rgba(15, 23, 42, 0.9)
+  );
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+.team-info__subtitle {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #00ff85;
+}
+
+.team-info__list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.team-info__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: #f1f5f9;
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.team-info__item:hover {
+  transform: translateX(4px);
+  border-color: rgba(0, 255, 133, 0.4);
+}
+
+.team-info__error {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.team-info__loading,
+.team-info__empty {
+  color: #94a3b8;
+  font-style: italic;
+}
