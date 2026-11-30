@@ -1,0 +1,13 @@
+.site-footer {
+  margin-top: 3.5rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(9, 13, 22, 0.75);
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

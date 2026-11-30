@@ -1,0 +1,38 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.75rem;
+  background: linear-gradient(90deg, #b795d5 0%, #3d195b 55%, #161029 100%);
+  border-bottom: 1px solid rgba(0, 255, 133, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.site-header__brand:hover {
+  color: #00ff85;
+  transform: translateY(-1px);
+}
+
+.site-header__logo {
+  height: 38px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 133, 0.35));
+}
