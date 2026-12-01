@@ -177,3 +177,31 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.team-info__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.team-info__goal-btn {
+  cursor: pointer;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 133, 0.45);
+  background: rgba(0, 255, 133, 0.14);
+  color: #00ff85;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.team-info__goal-btn:hover:not(:disabled) {
+  background: #00ff85;
+  color: #090d16;
+}
+
+.team-info__goal-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

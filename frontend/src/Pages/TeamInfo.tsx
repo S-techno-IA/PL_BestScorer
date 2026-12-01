@@ -14,6 +14,7 @@ export default function TeamInfo() {
   const [scorerName, setScorerName] = useState<string>("");
   const [totalGoals, setTotalGoals] = useState<string>("0");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [updatingScorerId, setUpdatingScorerId] = useState<number | null>(null);
 
   useEffect(() => {
     async function fetchTeamScorers() {
@@ -106,6 +107,60 @@ export default function TeamInfo() {
       );
     } finally {
       setIsSubmitting(false);
+    }
+  }
+
+  async function handleUpdateGoals(scorer: Scorer, nextGoals: number) {
+    if (nextGoals < 0) return;
+
+    try {
+      setUpdatingScorerId(scorer.id);
+
+      const response = await fetch(
+        `http://localhost:3030/api/scorers/${scorer.id}/goals`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            total_goals: nextGoals,
+          }),
+        },
+      );
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        throw new Error(payload?.error || `Erreur HTTP : ${response.status}`);
+      }
+
+      setData((prev) => {
+        if (!prev) return prev;
+        const updatedScorers = prev.scorers
+          .map((item) =>
+            item.id === scorer.id
+              ? { ...item, total_goals: payload.total_goals }
+              : item,
+          )
+          .sort((a, b) => b.total_goals - a.total_goals);
+
+        return {
+          ...prev,
+          scorers: updatedScorers,
+        };
+      });
+
+      toast.success(`${scorer.name} : ${payload.total_goals} buts.`);
+    } catch (err) {
+      console.error("Erreur lors de la mise à jour des buts :", err);
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "Échec de la mise à jour des buts.",
+      );
+    } finally {
+      setUpdatingScorerId(null);
     }
   }
 
@@ -207,11 +262,26 @@ export default function TeamInfo() {
         </p>
       ) : (
         <ul className="team-info__list">
-          {data.scorers.map((scorer: Scorer) => (
-            <li key={scorer.id} className="team-info__item">
-              <strong>{scorer.name}</strong> — {scorer.total_goals} buts
-            </li>
-          ))}
+          {data.scorers.map((scorer: Scorer) => {
+            const isUpdating = updatingScorerId === scorer.id;
+            return (
+              <li key={scorer.id} className="team-info__item">
+                <span>
+                  <strong>{scorer.name}</strong> — {scorer.total_goals} buts
+                </span>
+                <button
+                  type="button"
+                  disabled={isUpdating}
+                  onClick={() =>
+                    handleUpdateGoals(scorer, scorer.total_goals + 1)
+                  }
+                  className="team-info__goal-btn"
+                >
+                  {isUpdating ? "..." : "+1 but"}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
     </main>
