@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import type { Scorer } from "../Types/scorer";
 import type { TeamScorersResponse } from "../Types/teamScorersResponse";
 import { DEFAULT_LOGO, getTeamLogoUrl } from "../Types/teamLogo";
@@ -9,6 +10,10 @@ export default function TeamInfo() {
   const { id } = useParams<{ id: string }>();
   const [data, setData] = useState<TeamScorersResponse | null>(null);
   const [error, setError] = useState<string>("");
+
+  const [scorerName, setScorerName] = useState<string>("");
+  const [totalGoals, setTotalGoals] = useState<string>("0");
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   useEffect(() => {
     async function fetchTeamScorers() {
@@ -34,6 +39,75 @@ export default function TeamInfo() {
 
     fetchTeamScorers();
   }, [id]);
+
+  async function handleAddScorer(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    if (!id || !data) return;
+
+    const trimmedName = scorerName.trim();
+    const parsedGoals = Number(totalGoals);
+
+    if (!trimmedName) {
+      toast.error("Veuillez saisir le nom du buteur.");
+      return;
+    }
+
+    if (!Number.isInteger(parsedGoals) || parsedGoals < 0) {
+      toast.error(
+        "Le nombre de buts doit être un entier supérieur ou égal à 0.",
+      );
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      const response = await fetch(
+        `http://localhost:3030/api/teams/${id}/scorers`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            total_goals: parsedGoals,
+          }),
+        },
+      );
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        throw new Error(payload?.error || `Erreur HTTP : ${response.status}`);
+      }
+
+      const createdScorer = payload as Scorer;
+
+      setData((prev) => {
+        if (!prev) return prev;
+        const updatedScorers = [...prev.scorers, createdScorer].sort(
+          (a, b) => b.total_goals - a.total_goals,
+        );
+        return {
+          ...prev,
+          scorers: updatedScorers,
+        };
+      });
+
+      setScorerName("");
+      setTotalGoals("0");
+      toast.success(`${createdScorer.name} a été ajouté à ${data.team.name}.`);
+    } catch (err) {
+      console.error("Erreur lors de l'ajout du buteur :", err);
+      toast.error(
+        err instanceof Error ? err.message : "Échec de l'ajout du buteur.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   if (error) {
     return (
@@ -74,6 +148,56 @@ export default function TeamInfo() {
           {data.team.name} ({data.team.short_name})
         </span>
       </h1>
+
+      <section
+        aria-labelledby="add-scorer-heading"
+        className="team-info__form-card"
+      >
+        <h2 id="add-scorer-heading" className="team-info__subtitle">
+          Ajouter un buteur
+        </h2>
+
+        <form onSubmit={handleAddScorer} className="team-info__form">
+          <div className="team-info__field">
+            <label htmlFor="scorer-name" className="team-info__label">
+              Nom du joueur
+            </label>
+            <input
+              id="scorer-name"
+              type="text"
+              value={scorerName}
+              onChange={(e) => setScorerName(e.target.value)}
+              placeholder="Ex. Bukayo Saka"
+              className="team-info__input"
+              required
+            />
+          </div>
+
+          <div className="team-info__field team-info__field--goals">
+            <label htmlFor="scorer-goals" className="team-info__label">
+              Buts
+            </label>
+            <input
+              id="scorer-goals"
+              type="number"
+              min={0}
+              step={1}
+              value={totalGoals}
+              onChange={(e) => setTotalGoals(e.target.value)}
+              className="team-info__input"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="team-info__submit"
+          >
+            {isSubmitting ? "Ajout..." : "Ajouter"}
+          </button>
+        </form>
+      </section>
 
       <h2 className="team-info__subtitle">Buteurs</h2>
 

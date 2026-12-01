@@ -100,3 +100,80 @@
     height: 100px;
   }
 }
+
+.team-info__form-card {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(167, 139, 250, 0.24);
+}
+
+.team-info__form-card .team-info__subtitle {
+  margin-top: 0;
+}
+
+.team-info__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+
+.team-info__field {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.team-info__field--goals {
+  flex: 0 1 120px;
+}
+
+.team-info__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.team-info__input {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(9, 13, 22, 0.85);
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.team-info__input:focus {
+  outline: none;
+  border-color: #00ff85;
+  box-shadow: 0 0 0 2px rgba(0, 255, 133, 0.2);
+}
+
+.team-info__submit {
+  cursor: pointer;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 133, 0.5);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 133, 0.22),
+    rgba(109, 40, 217, 0.3)
+  );
+  color: #00ff85;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: all 0.18s ease;
+}
+
+.team-info__submit:hover:not(:disabled) {
+  background: #00ff85;
+  color: #090d16;
+}
+
+.team-info__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
